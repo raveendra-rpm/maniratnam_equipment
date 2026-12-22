@@ -119,13 +119,16 @@ function initProduct() {
 }
 
 const heroSlides = [
-  {eyebrow:'Personal', title:'Digital<br>Thermometer', copy:'Check temperatures quickly and comfortably at home.', image:'assets/images/home-03-slider-slide-01-image.png', alt:'Three digital thermometers', price:'₹4,160', href:'product.html?id=digital-thermometer', discount:'HOT'},
-  {eyebrow:'3M 6000 Series', title:'Search Lab N95<br>Face Mask', copy:'This mask provides comfortable, reliable worker respirator protection against certain non oil based particles.', image:storeData.hero.src, alt:storeData.hero.alt, price:'₹2,030', href:'product.html?id=search-lab-n95-face-mask', discount:'-10%'},
-  {eyebrow:'Personal Care', title:'Anti-septic<br>Dry Hand Gel', copy:'Keep your hands clean with a convenient everyday hygiene essential.', image:'assets/images/home-03-slider-slide-03-new.png', alt:'Antiseptic hand gel bottle with flowers', price:'₹2,680', href:'product.html?id=anti-septic-dry-hand-gel', discount:'HOT'}
+  {eyebrow:'Personal', title:'Digital<br>Thermometer', copy:'Check temperatures quickly and comfortably at home.', image:'assets/images/home-03-slider-slide-01-image.png', alt:'Three digital thermometers', href:'product.html?id=digital-thermometer', discount:'HOT'},
+  {eyebrow:'Diagnostic Care', title:'ECG Monitor &amp;<br>Diagnostic Kit', copy:'Accurate vital-sign monitoring, stethoscope, and sterile clinical essentials for hospitals and clinics.', image:'assets/images/hero-ecg-monitor.png', alt:'ECG patient monitor with stethoscope and syringe', href:'shop.html?category=Hospital%20Equipment', discount:'-15%'},
+  {eyebrow:'Hospital Equipment', title:'Acoustic<br>Stethoscope', copy:'Precision dual-head stainless steel stethoscope engineered for clear, reliable clinical auscultation.', image:'assets/images/hero-stethoscope.png', alt:'Blue acoustic dual-head stethoscope', href:'shop.html?category=Hospital%20Equipment', discount:'HOT'}
 ];
+let heroSlideIndex = 1;
 
 function selectHeroSlide(index) {
+  heroSlideIndex = index;
   const slide = heroSlides[index];
+  if (!$('.hero')) return;
   $('.hero-kicker > span:last-child').textContent = slide.eyebrow;
   $('.hero-kicker .badge:nth-child(2)').textContent = slide.discount;
   $('.hero h1').innerHTML = slide.title;
@@ -133,11 +136,14 @@ function selectHeroSlide(index) {
   $('.hero-button').href = slide.href;
   $('.hero-image').src = slide.image;
   $('.hero-image').alt = slide.alt;
-  $('.price-bubble').innerHTML = `Only<br><strong>${slide.price}</strong>`;
   $$('.hero-dots button').forEach((button, position) => {
     button.classList.toggle('active', position === index);
     button.setAttribute('aria-current', position === index ? 'true' : 'false');
   });
+}
+
+if ($('.hero')) {
+  setInterval(() => selectHeroSlide((heroSlideIndex + 1) % heroSlides.length), 5000);
 }
 
 const testimonials = [
@@ -450,6 +456,18 @@ document.addEventListener('submit', event => {
     openPanel('account');
   }
 });
+
+if (document.body.dataset.page === 'home') {
+  const popup = $('#promo-popup');
+  if (popup) {
+    setTimeout(() => { popup.hidden = false; }, 6000);
+    popup.addEventListener('click', event => {
+      if (event.target === popup || event.target.closest('#promo-popup-close')) {
+        popup.hidden = true;
+      }
+    });
+  }
+}
 
 initShop();
 initProduct();
