@@ -119,9 +119,9 @@ function initProduct() {
 }
 
 const heroSlides = [
-  {eyebrow:'Personal', title:'Digital<br>Thermometer', copy:'Check temperatures quickly and comfortably at home.', image:'assets/images/home-03-slider-slide-01-image.png', alt:'Three digital thermometers', href:'product.html?id=digital-thermometer', discount:'HOT'},
-  {eyebrow:'Diagnostic Care', title:'ECG Monitor &amp;<br>Diagnostic Kit', copy:'Accurate vital-sign monitoring, stethoscope, and sterile clinical essentials for hospitals and clinics.', image:'assets/images/hero-ecg-monitor.png', alt:'ECG patient monitor with stethoscope and syringe', href:'shop.html?category=Hospital%20Equipment', discount:'-15%'},
-  {eyebrow:'Hospital Equipment', title:'Acoustic<br>Stethoscope', copy:'Precision dual-head stainless steel stethoscope engineered for clear, reliable clinical auscultation.', image:'assets/images/hero-stethoscope.png', alt:'Blue acoustic dual-head stethoscope', href:'shop.html?category=Hospital%20Equipment', discount:'HOT'}
+  {title:'Digital<br>Thermometer <span class="hero-accent">Pro</span>', copy:'Check temperatures quickly and comfortably at home with clinical-grade accuracy.', image:'assets/images/home-03-slider-slide-01-image.png', alt:'Three digital thermometers', href:'product.html?id=digital-thermometer'},
+  {title:'ECG Monitor &amp;<br>Diagnostic <span class="hero-accent">Kit</span>', copy:'Accurate vital-sign monitoring, stethoscope, and sterile clinical essentials for hospitals and clinics.', image:'assets/images/hero-ecg-monitor.png', alt:'ECG patient monitor with stethoscope and syringe', href:'shop.html?category=Hospital%20Equipment'},
+  {title:'Acoustic<br>Dual <span class="hero-accent">Stethoscope</span>', copy:'Precision dual-head stainless steel stethoscope engineered for clear, reliable clinical auscultation.', image:'assets/images/hero-stethoscope.png', alt:'Blue acoustic dual-head stethoscope', href:'shop.html?category=Hospital%20Equipment'}
 ];
 let heroSlideIndex = 1;
 
@@ -129,8 +129,6 @@ function selectHeroSlide(index) {
   heroSlideIndex = index;
   const slide = heroSlides[index];
   if (!$('.hero')) return;
-  $('.hero-kicker > span:last-child').textContent = slide.eyebrow;
-  $('.hero-kicker .badge:nth-child(2)').textContent = slide.discount;
   $('.hero h1').innerHTML = slide.title;
   $('.hero-copy p').textContent = slide.copy;
   $('.hero-button').href = slide.href;
