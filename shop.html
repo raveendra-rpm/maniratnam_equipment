@@ -81,6 +81,9 @@
        </svg>
       </button>
       <div class="dropdown-menu">
+       <a href="shop.html">
+        Shop all products
+       </a>
        <a href="shop.html?view=wishlist">
         Wishlist
        </a>
@@ -208,33 +211,45 @@
      <h3>
       Categories
      </h3>
-     <a href="shop.html?category=Hospital%20Equipment">
-      Hospital Equipment
-     </a>
-     <a href="shop.html?category=Blood%20Pressure">
-      Blood Pressure
-     </a>
-     <a href="shop.html?category=Accessories">
-      Accessories
-     </a>
-     <a href="shop.html?category=Personal">
-      Personal
-     </a>
-     <a href="shop.html?category=Independent%20Living">
-      Independent Living
-     </a>
-     <a href="shop.html?category=Pharmacy">
-      Pharmacy
-     </a>
+     <div class="custom-select" id="category-dropdown">
+      <button aria-expanded="false" aria-haspopup="listbox" class="custom-select-trigger" type="button">
+       <span id="category-label">
+        All Categories
+       </span>
+       <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+        <path d="m6 9 6 6 6-6">
+        </path>
+       </svg>
+      </button>
+      <ul class="custom-select-menu" role="listbox">
+       <li><a data-cat="" href="shop.html">All Categories</a></li>
+       <li><a data-cat="Hospital Equipment" href="shop.html?category=Hospital%20Equipment">Hospital Equipment</a></li>
+       <li><a data-cat="Home Medical Supplies" href="shop.html?category=Home%20Medical%20Supplies">Home Medical Supplies</a></li>
+       <li><a data-cat="Personal" href="shop.html?category=Personal">Personal</a></li>
+       <li><a data-cat="Personal Care" href="shop.html?category=Personal%20Care">Personal Care</a></li>
+       <li><a data-cat="Facemask" href="shop.html?category=Facemask">Facemask</a></li>
+       <li><a data-cat="Independent Living" href="shop.html?category=Independent%20Living">Independent Living</a></li>
+       <li><a data-cat="Pharmacy" href="shop.html?category=Pharmacy">Pharmacy</a></li>
+       <li><a data-cat="Functional Foods" href="shop.html?category=Functional%20Foods">Functional Foods</a></li>
+       <li><a data-cat="Fitness" href="shop.html?category=Fitness">Fitness</a></li>
+       <li><a data-cat="Blood Pressure" href="shop.html?category=Blood%20Pressure">Blood Pressure</a></li>
+       <li><a data-cat="Accessories" href="shop.html?category=Accessories">Accessories</a></li>
+      </ul>
+     </div>
     </aside>
     <div>
      <div class="section-heading">
       <h1>
        Shop all products
       </h1>
-      <span>
-       16 products
-      </span>
+      <div class="shop-heading-actions">
+       <span>
+        16 products
+       </span>
+       <a class="button small-button" data-checkout="" href="shop.html?view=checkout" id="shop-top-checkout">
+        Checkout
+       </a>
+      </div>
      </div>
      <div class="shop-grid">
       <article class="product-card">

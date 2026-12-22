@@ -54,8 +54,15 @@ function initShop() {
   $('.shop-page .section-heading span').textContent = `${count} product${count === 1 ? '' : 's'}`;
   $('#shop-empty').hidden = count > 0;
   $('#shop-checkout-button').hidden = view !== 'cart' || count === 0;
+  const topCheckout = $('#shop-top-checkout');
+  if (topCheckout) topCheckout.hidden = view === 'checkout';
   const pageHero = $('.shop-page .page-hero');
   if (pageHero) pageHero.hidden = view === 'cart';
+  const catLabel = $('#category-label');
+  if (catLabel) catLabel.textContent = category || 'All Categories';
+  $$('#category-dropdown [data-cat]').forEach(link => {
+    link.classList.toggle('active', link.dataset.cat.toLowerCase() === (category || '').toLowerCase());
+  });
   const checkoutPanel = $('#checkout-panel');
   if (checkoutPanel) {
     checkoutPanel.hidden = view !== 'checkout' || count === 0;
@@ -268,6 +275,19 @@ function setCartItemQuantity(id, quantity) {
 }
 
 document.addEventListener('click', event => {
+  const catTrigger = event.target.closest('.custom-select-trigger');
+  if (catTrigger) {
+    const wrap = catTrigger.closest('.custom-select');
+    const open = wrap.classList.toggle('open');
+    catTrigger.setAttribute('aria-expanded', open);
+  } else if (!event.target.closest('.custom-select')) {
+    const wrap = $('#category-dropdown');
+    if (wrap) {
+      wrap.classList.remove('open');
+      wrap.querySelector('.custom-select-trigger')?.setAttribute('aria-expanded', 'false');
+    }
+  }
+
   const dropdown = event.target.closest('.nav-dropdown > button');
   if (dropdown) {
     const open = dropdown.parentElement.classList.toggle('open');
@@ -353,7 +373,12 @@ document.addEventListener('click', event => {
   }
 
   if (event.target.closest('.back-top')) scrollTo({top:0, behavior:'smooth'});
-  if (event.target.closest('[data-checkout]')) location.href = 'shop.html?view=checkout';
+  const checkoutTrigger = event.target.closest('[data-checkout]');
+  if (checkoutTrigger) {
+    event.preventDefault();
+    if (!readList('cart').length) showToast('Your cart is empty.');
+    else location.href = 'shop.html?view=checkout';
+  }
   if (event.target.closest('#language-button')) showToast('English is the available language.');
 
   const dot = event.target.closest('.hero-dots button');
