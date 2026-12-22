@@ -20,8 +20,8 @@
 .contact-redesign .contact-hero-vertical,.page-hero-vertical{position:absolute;right:-.08em;top:50%;transform:translateY(-50%);writing-mode:vertical-rl;rotate:180deg;font-family:Manrope,sans-serif;font-size:clamp(55px,8vw,120px);font-weight:400;line-height:.9;letter-spacing:-.07em;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.75);pointer-events:none}
 .contact-redesign .contact-breadcrumb,.page-hero-breadcrumb{position:absolute;right:28px;bottom:0;display:flex;gap:8px;align-items:center;background:#fff;color:#222;border-radius:12px 12px 0 0;padding:13px 23px;font-size:12px}
 .contact-redesign .contact-breadcrumb a:hover,.page-hero-breadcrumb a:hover{text-decoration:underline}
-.contact-redesign .contact-content{max-width:1170px;margin:90px auto 65px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;gap:clamp(45px,8vw,140px)}
-.contact-redesign .contact-copy{padding:0 0 0 18px}
+.contact-redesign .contact-content{width:100%;max-width:none;margin:72px 0 65px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;gap:clamp(45px,6vw,96px)}
+.contact-redesign .contact-copy{padding:0}
 .contact-redesign .contact-eyebrow{font-size:13px;letter-spacing:.02em;margin:0 0 22px;color:#242424}
 .contact-redesign .contact-copy h2{font-size:clamp(30px,3.4vw,52px);line-height:1.1;letter-spacing:-.045em;font-weight:500;margin:0 0 26px}
 .contact-redesign .contact-description{font-size:14px;line-height:1.7;max-width:380px;margin:0 0 52px;color:#555}
